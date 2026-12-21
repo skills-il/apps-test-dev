@@ -1,8 +1,17 @@
-export default function Page() {
+import { BillSplitter } from '@/components/bill-splitter';
+import { DataLabel } from '@/components/data-label';
+
+// This example App is `legal_domain: general`, so it needs no legal notice. An App in a regulated
+// domain renders <LegalNotice> here, above the result (see AGENTS.md).
+export default function Home() {
   return (
-    <main style={{ fontFamily: 'system-ui', padding: 32 }}>
-      <h1>אפליקציית בדיקה</h1>
-      <p>Scratch app for testing the Skills IL Apps GitHub App on the dev environment.</p>
-    </main>
+    <>
+      <header className="page-header">
+        <h1>מחלקים חשבון</h1>
+        <p>רושמים מי שילם כמה, ומקבלים מי מעביר למי, בכמה שפחות העברות.</p>
+      </header>
+      <BillSplitter />
+      <DataLabel personal={[]} storedIn="none" />
+    </>
   );
 }
